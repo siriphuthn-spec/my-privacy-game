@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เกมข้อมูลส่วนตัว: บอกหรือไม่บอก?</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Kanit', sans-serif;
+      background: linear-gradient(to right, #e0f7fa, #80deea);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      background-color: #ffffffcc;
+      padding: 16px 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      color: #006064;
+    }
+    .card {
+      background-color: #ffffff;
+      border-radius: 16px;
+      padding: 24px;
+      margin: 20px;
+      text-align: center;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      transition: transform 0.2s ease;
+    }
+    .card:hover {
+      transform: scale(1.02);
+    }
+    button {
+      padding: 12px 24px;
+      margin: 10px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+    button:hover {
+      transform: scale(1.05);
+    }
+    .yes {
+      background-color: #43a047;
+      color: white;
+    }
+    .no {
+      background-color: #e53935;
+      color: white;
+    }
+    .score {
+      font-size: 1.3rem;
+      background-color: #ffffffcc;
+      padding: 12px 20px;
+      border-radius: 10px;
+      margin-top: 20px;
+      color: #004d40;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <h1>เกมข้อมูลส่วนตัว: บอกหรือไม่บอก?</h1>
+  <div class="card" id="questionCard">
+    <p id="questionText"></p>
+    <button class="yes" onclick="checkAnswer(true)">บอกได้</button>
+    <button class="no" onclick="checkAnswer(false)">ไม่ควรบอก</button>
+  </div>
+  <div class="score" id="scoreBoard"></div>
+
+  <script>
+    const questions = [
+      { text: "ชื่อเล่นของเรา", correct: true },
+      { text: "รหัสผ่านเข้า Facebook", correct: false },
+      { text: "ที่อยู่บ้านเรา", correct: false },
+      { text: "เบอร์โทรศัพท์ของแม่", correct: false },
+      { text: "ชื่อโรงเรียนของเรา", correct: true },
+      { text: "เลขบัตรประชาชนของเรา", correct: false },
+      { text: "งานอดิเรกของเรา", correct: true }
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    const questionText = document.getElementById("questionText");
+    const scoreBoard = document.getElementById("scoreBoard");
+
+    function loadQuestion() {
+      if (current < questions.length) {
+        questionText.textContent = questions[current].text;
+      } else {
+        questionText.textContent = "จบเกมแล้ว! คะแนนของคุณคือ:";
+        scoreBoard.textContent = score + " / " + questions.length + " คะแนน";
+        document.querySelector('.yes').style.display = 'none';
+        document.querySelector('.no').style.display = 'none';
+      }
+    }
+
+    function checkAnswer(answer) {
+      if (answer === questions[current].correct) {
+        score++;
+      }
+      current++;
+      loadQuestion();
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
